@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://y26s4824k264.github.io/euro-invoice-check/sitemap.xml

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- MANDATORY: Declare support for both light and dark themes to prevent FOUC -->
+    <meta name="color-scheme" content="light dark" />
+    <title>EuroInvoiceCheck — XRechnung, ZUGFeRD, Factur-X &amp; KSeF FA(3) Validator</title>
+    <meta
+      name="description"
+      content="100% browser-local EU e-invoice validator, human-readable viewer, and XML generator for German XRechnung / ZUGFeRD, French Factur-X, and Polish KSeF FA(3)."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="EuroInvoiceCheck — Free Local XRechnung, ZUGFeRD, Factur-X &amp; KSeF FA(3) Validator" />
+    <meta property="og:description" content="Validate, view, and generate 2027-compliant EU e-invoices 100% locally in your browser (0% upload, GDPR-safe). Supports Germany XRechnung/ZUGFeRD, France Factur-X PDF/A-3, and Poland KSeF FA(3)." />
+    <meta property="og:url" content="https://y26s4824k264.github.io/euro-invoice-check/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://y26s4824k264.github.io/euro-invoice-check/" />
+    <link rel="alternate" hreflang="de" href="https://y26s4824k264.github.io/euro-invoice-check/?lang=de" />
+    <link rel="alternate" hreflang="fr" href="https://y26s4824k264.github.io/euro-invoice-check/?lang=fr" />
+    <link rel="alternate" hreflang="pl" href="https://y26s4824k264.github.io/euro-invoice-check/?lang=pl" />
+    <link rel="alternate" hreflang="en" href="https://y26s4824k264.github.io/euro-invoice-check/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://y26s4824k264.github.io/euro-invoice-check/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EuroInvoiceCheck",
+        "url": "https://y26s4824k264.github.io/euro-invoice-check/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "inLanguage": ["de", "fr", "pl", "en"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "description": "100% browser-local GDPR-compliant validator, viewer, and generator for German XRechnung 3.0 & ZUGFeRD, French Factur-X PDF/A-3, Peppol BIS 3.0, and Polish KSeF FA(3) e-invoices."
+      }
+    </script>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="deadline-bar" id="deadlineBanner">
+      E-Rechnungspflicht Deutschland &amp; Polen KSeF FA(3): 01.01.2027 · Frankreich SME: 01.09.2027
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">EU</div>
+          <div>
+            <strong class="brand-name">EuroInvoiceCheck</strong>
+            <div class="brand-sub" id="brandSubtitle">EU E-Invoice Compliance Hub · 2027 Ready</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <nav class="lang-switch" aria-label="Language selector">
+            <button type="button" class="lang-btn" data-lang="de" aria-pressed="true">DE</button>
+            <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+            <button type="button" class="lang-btn" data-lang="pl" aria-pressed="false">PL</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </nav>
+          <button type="button" class="btn btn-primary btn-sm" id="openProBtn">Batch &amp; API (Pro)</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="hero">
+        <div class="privacy-pill" id="privacyBadge">100 % Lokal im Browser · DSGVO-konform · 0 % Daten-Upload</div>
+        <h1 id="heroTitle">XRechnung, ZUGFeRD &amp; KSeF FA(3) sofort im Browser prüfen</h1>
+        <p class="hero-sub" id="heroSubtitle">
+          Ziehen Sie Ihre XML- oder ZUGFeRD/Factur-X PDF/A-3 Datei hinein. EN 16931 Prüfung, Klartext-Ansicht und XML-Erstellung — ohne dass Daten Ihr Gerät verlassen.
+        </p>
+      </section>
+
+      <section class="workspace-card">
+        <div class="tabs-shell">
+          <div class="tablist" focusgroup="tablist nomemory" aria-label="E-Invoice Tools">
+            <button type="button" class="tab-btn" id="tab-validate" role="tab" aria-selected="true" focusgroupstart>
+              1. Prüfen (Validator)
+            </button>
+            <button type="button" class="tab-btn" id="tab-viewer" role="tab" aria-selected="false">
+              2. Klartext-Ansicht
+            </button>
+            <button type="button" class="tab-btn" id="tab-generate" role="tab" aria-selected="false">
+              3. XML erstellen
+            </button>
+          </div>
+
+          <div class="panels-stack">
+            <!-- Panel 1: Validator -->
+            <div role="tabpanel" id="panel-validate" aria-labelledby="tab-validate" tabindex="0">
+              <div class="panel-inner">
+                <div class="dropzone" id="dropzone">
+                  <div class="dropzone-icon" aria-hidden="true">XML / PDF</div>
+                  <p class="dropzone-title" id="dropzoneTitle">XML- oder ZUGFeRD / Factur-X PDF-Datei hier ablegen</p>
+                  <p class="dropzone-sub" id="dropzoneSub">
+                    Unterstützt XRechnung (UBL / CII), ZUGFeRD 2.x, Factur-X PDF/A-3, Peppol BIS 3.0 &amp; Polen KSeF FA(3)
+                  </p>
+                  <label class="btn btn-secondary file-label">
+                    <span id="chooseFileLabel">Datei auswählen</span>
+                    <input type="file" id="fileInput" accept=".xml,.pdf,application/xml,text/xml,application/pdf" hidden />
+                  </label>
+                </div>
+
+                <div class="samples-row">
+                  <span class="samples-label" id="samplesHeading">Schnelltest mit Beispieldateien:</span>
+                  <div class="samples-btns">
+                    <button type="button" class="chip-btn" data-sample="xrechnung" id="sampleDeBtn">DE XRechnung 3.0</button>
+                    <button type="button" class="chip-btn" data-sample="facturx" id="sampleFrBtn">FR/DE Factur-X CII</button>
+                    <button type="button" class="chip-btn" data-sample="ksef" id="samplePlBtn">PL KSeF FA(3)</button>
+                    <button type="button" class="chip-btn chip-danger" data-sample="broken" id="sampleBrokenBtn">Fehlerhafte Rechnung</button>
+                  </div>
+                </div>
+
+                <div class="paste-block">
+                  <label for="xmlInput" id="pasteLabel">Oder XML direkt einfügen:</label>
+                  <textarea id="xmlInput" rows="7" spellcheck="false" placeholder="<?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?> ..."></textarea>
+                  <div class="action-bar">
+                    <button type="button" class="btn btn-primary" id="validateBtn">Jetzt lokal prüfen</button>
+                    <span class="file-status" id="fileStatus" aria-live="polite"></span>
+                  </div>
+                </div>
+
+                <div id="reportContainer" class="report-area" hidden>
+                  <div class="summary-banner" id="summaryBanner"></div>
+                  <div class="kpi-grid">
+                    <div class="kpi-card">
+                      <span class="kpi-label" id="formatLabel">Erkanntes Format</span>
+                      <strong class="kpi-value" id="kpiFormat">—</strong>
+                    </div>
+                    <div class="kpi-card">
+                      <span class="kpi-label" id="scoreLabel">Compliance-Score</span>
+                      <strong class="kpi-value" id="kpiScore">—</strong>
+                    </div>
+                    <div class="kpi-card">
+                      <span class="kpi-label" id="errorsLabel">Fehler</span>
+                      <strong class="kpi-value text-danger" id="kpiErrors">0</strong>
+                    </div>
+                    <div class="kpi-card">
+                      <span class="kpi-label" id="warningsLabel">Warnungen</span>
+                      <strong class="kpi-value text-warn" id="kpiWarnings">0</strong>
+                    </div>
+                  </div>
+
+                  <h2 class="section-heading" id="issuesHeading">Prüfbericht (EN 16931 / BR-DE / KSeF)</h2>
+                  <div id="noIssuesMsg" class="ok-box" hidden></div>
+
+                  <div tabindex="0" role="region" aria-labelledby="issuesHeading" class="table-wrapper" id="issuesTableWrapper">
+                    <table id="issuesTable">
+                      <caption class="sr-only">Validation issues list</caption>
+                      <thead>
+                        <tr>
+                          <th id="thCode">Regel</th>
+                          <th id="thSeverity">Status</th>
+                          <th id="thField">Feld</th>
+                          <th id="thDetails">Beschreibung &amp; Lösung</th>
+                        </tr>
+                      </thead>
+                      <tbody id="issuesTbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Human-Readable Viewer -->
+            <div role="tabpanel" id="panel-viewer" aria-labelledby="tab-viewer" hidden="until-found">
+              <div class="panel-inner">
+                <div id="viewerEmpty" class="empty-state">
+                  Prüfen Sie zuerst eine XML- oder PDF/A-3 Rechnung im Tab „Prüfen“, um die lesbare Vorschau anzuzeigen.
+                </div>
+                <div id="viewerContent" hidden>
+                  <div class="viewer-toolbar no-print">
+                    <button type="button" class="btn btn-secondary btn-sm" id="downloadJsonBtn">JSON exportieren</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="printInvoiceBtn">Als PDF drucken</button>
+                  </div>
+
+                  <div class="invoice-sheet">
+                    <div class="invoice-header-grid">
+                      <div class="party-box">
+                        <h3 id="sellerHeading">Verkäufer (BT-27)</h3>
+                        <div id="sellerDetails" class="party-details"></div>
+                      </div>
+                      <div class="party-box">
+                        <h3 id="buyerHeading">Käufer (BT-44)</h3>
+                        <div id="buyerDetails" class="party-details"></div>
+                      </div>
+                      <div class="party-box">
+                        <h3 id="metaHeading">Rechnungsdaten</h3>
+                        <div id="metaDetails" class="party-details"></div>
+                      </div>
+                    </div>
+
+                    <h3 class="section-heading" id="linesHeading">Rechnungspositionen</h3>
+                    <div tabindex="0" role="region" aria-labelledby="linesHeading" class="table-wrapper">
+                      <table id="linesTable">
+                        <caption class="sr-only">Invoice line items</caption>
+                        <thead>
+                          <tr>
+                            <th id="thLineNo">Pos.</th>
+                            <th id="thLineDesc">Leistung / Artikel</th>
+                            <th id="thLineQty">Menge</th>
+                            <th id="thLineUnit">Einzelpreis</th>
+                            <th id="thLineVat">MwSt.</th>
+                            <th id="thLineNet">Netto</th>
+                          </tr>
+                        </thead>
+                        <tbody id="linesTbody"></tbody>
+                      </table>
+                    </div>
+
+                    <div class="totals-box">
+                      <div class="totals-row">
+                        <span id="netTotalLabel">Nettosumme</span>
+                        <strong id="valNetTotal">—</strong>
+                      </div>
+                      <div class="totals-row">
+                        <span id="vatTotalLabel">Umsatzsteuer</span>
+                        <strong id="valVatTotal">—</strong>
+                      </div>
+                      <div class="totals-row totals-grand">
+                        <span id="grandTotalLabel">Bruttogesamtbetrag</span>
+                        <strong id="valGrandTotal">—</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: XML Generator -->
+            <div role="tabpanel" id="panel-generate" aria-labelledby="tab-generate" hidden="until-found">
+              <div class="panel-inner">
+                <h2 class="section-heading" id="genHeading">Konforme E-Rechnung XML generieren</h2>
+                <p class="muted" id="genSub">
+                  Erstellen Sie lokal eine gültige XRechnung 3.0, ZUGFeRD/Factur-X CII oder KSeF FA(3) XML-Datei.
+                </p>
+
+                <div class="samples-row">
+                  <span class="samples-label" id="genLoadPreset">Vorlage laden:</span>
+                  <div class="samples-btns">
+                    <button type="button" class="chip-btn" data-preset="de">DE XRechnung 3.0</button>
+                    <button type="button" class="chip-btn" data-preset="fr">FR Factur-X CII</button>
+                    <button type="button" class="chip-btn" data-preset="pl">PL KSeF FA(3)</button>
+                  </div>
+                </div>
+
+                <form id="generatorForm" class="gen-form">
+                  <div class="form-grid">
+                    <label>
+                      <span id="genFormatLabel">Zielformat</span>
+                      <select name="targetFormat" id="genTargetFormat">
+                        <option value="xrechnung-ubl">Germany XRechnung 3.0 (UBL 2.1)</option>
+                        <option value="zugferd-facturx-cii">ZUGFeRD 2.x / Factur-X EN 16931 (CII)</option>
+                        <option value="ksef-fa3">Poland KSeF FA(3) XML</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>Invoice No. (BT-1 / P_2)</span>
+                      <input type="text" name="invoiceNumber" required />
+                    </label>
+                    <label>
+                      <span>Issue Date (BT-2 / P_1)</span>
+                      <input type="date" name="issueDate" required />
+                    </label>
+                    <label>
+                      <span>Due Date</span>
+                      <input type="date" name="dueDate" required />
+                    </label>
+                    <label>
+                      <span>Currency (BT-5)</span>
+                      <input type="text" name="currency" maxlength="3" required />
+                    </label>
+                    <label>
+                      <span>Buyer Reference / Leitweg-ID (BT-10)</span>
+                      <input type="text" name="buyerReference" />
+                    </label>
+                  </div>
+
+                  <div class="form-split">
+                    <fieldset>
+                      <legend>Seller (BT-27 / Podmiot1)</legend>
+                      <label><span>Name</span><input type="text" name="sellerName" required /></label>
+                      <label><span>VAT ID / Polish NIP</span><input type="text" name="sellerVatOrNip" required /></label>
+                      <label><span>Street</span><input type="text" name="sellerStreet" required /></label>
+                      <div class="inline-2">
+                        <label><span>Postal Code</span><input type="text" name="sellerPostalCode" required /></label>
+                        <label><span>City</span><input type="text" name="sellerCity" required /></label>
+                      </div>
+                      <div class="inline-2">
+                        <label><span>Country (ISO-2)</span><input type="text" name="sellerCountry" maxlength="2" required /></label>
+                        <label><span>IBAN</span><input type="text" name="sellerIban" required /></label>
+                      </div>
+                      <div class="inline-2">
+                        <label><span>Email</span><input type="email" name="sellerEmail" required /></label>
+                        <label><span>Phone</span><input type="text" name="sellerPhone" required /></label>
+                      </div>
+                    </fieldset>
+
+                    <fieldset>
+                      <legend>Buyer (BT-44 / Podmiot2)</legend>
+                      <label><span>Name</span><input type="text" name="buyerName" required /></label>
+                      <label><span>VAT ID / Polish NIP</span><input type="text" name="buyerVatOrNip" required /></label>
+                      <label><span>Street</span><input type="text" name="buyerStreet" required /></label>
+                      <div class="inline-2">
+                        <label><span>Postal Code</span><input type="text" name="buyerPostalCode" required /></label>
+                        <label><span>City</span><input type="text" name="buyerCity" required /></label>
+                      </div>
+                      <div class="inline-2">
+                        <label><span>Country (ISO-2)</span><input type="text" name="buyerCountry" maxlength="2" required /></label>
+                        <label><span>Email</span><input type="email" name="buyerEmail" /></label>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <fieldset>
+                    <legend>Line Item #1</legend>
+                    <div class="form-grid">
+                      <label><span>Description</span><input type="text" name="lineName" required /></label>
+                      <label><span>Quantity</span><input type="number" name="lineQty" step="0.01" min="0.01" required /></label>
+                      <label><span>Unit Price (Net)</span><input type="number" name="linePrice" step="0.01" min="0" required /></label>
+                      <label><span>VAT Rate (%)</span><input type="number" name="lineVat" step="1" min="0" max="30" required /></label>
+                    </div>
+                  </fieldset>
+
+                  <div class="action-bar">
+                    <button type="submit" class="btn btn-primary" id="genBtnGenerate">XML generieren</button>
+                    <button type="button" class="btn btn-secondary" id="genBtnDownload" disabled>XML herunterladen</button>
+                    <button type="button" class="btn btn-secondary" id="genBtnValidateOutput" disabled>Erzeugte XML prüfen</button>
+                  </div>
+                </form>
+
+                <div id="genOutputWrap" class="gen-output-wrap" hidden>
+                  <pre class="code-output"><code id="genOutputCode"></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Localized Affiliate Partners (0-Support Monetization) -->
+      <section class="partners-section no-print">
+        <h2 id="partnersHeading">Empfohlene Buchhaltungs- &amp; Automatisierungspartner</h2>
+        <p class="muted" id="partnersSub">Für vollautomatische Dauerrechnungen, DATEV-Export und PDP/KSeF-Übermittlung.</p>
+        <div class="partners-grid" id="partnersGrid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="container">
+        <p id="footerDisclaimer">
+          Hinweis: Dieses lokale Tool prüft EN 16931, KoSIT BR-DE und KSeF FA(3) Kernregeln direkt im Browser.
+        </p>
+      </div>
+    </footer>
+
+    <!-- MANDATORY: Native modal dialog with closedby="any" for declarative light-dismiss -->
+    <dialog id="proDialog" closedby="any" aria-labelledby="proDialogTitle">
+      <div class="dialog-card">
+        <div class="dialog-header">
+          <h2 id="proDialogTitle">Batch-Verarbeitung &amp; Entwickler-API</h2>
+          <form method="dialog">
+            <button type="submit" class="icon-close" aria-label="Close">×</button>
+          </form>
+        </div>
+        <p id="proDesc" class="muted"></p>
+        <ul id="proFeaturesList" class="feature-list"></ul>
+        <div class="dialog-actions">
+          <a id="proCheckoutLink" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Pro-Paket freischalten</a>
+          <a id="proApiLink" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Apify API öffnen</a>
+          <form method="dialog">
+            <button type="submit" class="btn btn-ghost" id="proCloseBtn">Schließen</button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
