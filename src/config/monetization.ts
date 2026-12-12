@@ -11,6 +11,7 @@ export interface AffiliatePartner {
 const APIFY_EINVOICE_URL = 'https://apify.com/eurocompliance_dev/eu-einvoice-validator-generator';
 const APIFY_TENDERS_URL = 'https://apify.com/eurocompliance_dev/eu-tenders-fr-companies';
 const APIFY_STORE_PROFILE = 'https://apify.com/eurocompliance_dev';
+const SURFSHARK_CJ_URL = 'https://www.kqzyfj.com/click-101948434-15438547';
 
 /**
  * Monetization config:
@@ -38,6 +39,13 @@ export const MONETIZATION_CONFIG = {
         url: APIFY_TENDERS_URL,
         badge: 'EU B2B Daten',
       },
+      {
+        name: 'Surfshark VPN für Remote-Buchhaltung',
+        tagline: 'Schützen Sie Online-Banking, Steuerportal-Logins und E-Rechnungs-Workflows im Hotel- oder Café-WLAN auf unbegrenzt vielen Geräten. (Anzeige / Affiliate-Link)',
+        cta: 'Surfshark ansehen',
+        url: SURFSHARK_CJ_URL,
+        badge: 'Partnerlink · Schutz',
+      },
     ],
     fr: [
       {
@@ -53,6 +61,13 @@ export const MONETIZATION_CONFIG = {
         cta: 'Explorer l’API B2B',
         url: APIFY_TENDERS_URL,
         badge: 'SIRENE + TED',
+      },
+      {
+        name: 'Surfshark VPN pour freelances & PME',
+        tagline: 'Sécurisez vos accès comptables, bancaires et Factur-X sur les Wi-Fi publics, sur un nombre illimité d’appareils. (Lien affilié)',
+        cta: 'Découvrir Surfshark',
+        url: SURFSHARK_CJ_URL,
+        badge: 'Lien partenaire',
       },
     ],
     pl: [
@@ -70,6 +85,13 @@ export const MONETIZATION_CONFIG = {
         url: APIFY_TENDERS_URL,
         badge: 'Przetargi UE',
       },
+      {
+        name: 'Surfshark VPN dla firm i zdalnej księgowości',
+        tagline: 'Chroń logowania do bankowości, KSeF i poczty firmowej w publicznych sieciach Wi-Fi na dowolnej liczbie urządzeń. (Link partnerski / Reklama)',
+        cta: 'Sprawdź Surfshark',
+        url: SURFSHARK_CJ_URL,
+        badge: 'Link partnerski',
+      },
     ],
     en: [
       {
@@ -85,6 +107,13 @@ export const MONETIZATION_CONFIG = {
         cta: 'Open Tenders API',
         url: APIFY_TENDERS_URL,
         badge: 'B2B Open Data',
+      },
+      {
+        name: 'Surfshark VPN for Cross-Border SMBs',
+        tagline: 'Protect online banking, tax portals, and remote invoicing sessions on hotel or cafe Wi-Fi across unlimited devices. (Affiliate link)',
+        cta: 'Visit Surfshark',
+        url: SURFSHARK_CJ_URL,
+        badge: 'Partner · Privacy',
       },
     ],
   } satisfies Record<SupportedLocale, AffiliatePartner[]>,
