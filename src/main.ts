@@ -22,6 +22,11 @@ let latestReport: ValidationReport | null = null;
 let latestGeneratedXml = '';
 
 function detectInitialLocale(): SupportedLocale {
+  const pathMatch = window.location.pathname.match(/\/(de|fr|pl|en)(?:\/|$)/i);
+  if (pathMatch) {
+    const seg = pathMatch[1].toLowerCase();
+    if (seg === 'de' || seg === 'fr' || seg === 'pl' || seg === 'en') return seg;
+  }
   const params = new URLSearchParams(window.location.search);
   const q = params.get('lang')?.toLowerCase();
   if (q === 'de' || q === 'fr' || q === 'pl' || q === 'en') return q;
@@ -121,6 +126,16 @@ function applyLocale(locale: SupportedLocale): void {
   document.title = copy.pageTitle;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.setAttribute('content', copy.metaDescription);
+  const canonEl = document.querySelector('link[rel="canonical"]');
+  if (canonEl) {
+    const hasLocalizedPath = /\/(de|fr|pl|en)(?:\/|$)/i.test(window.location.pathname);
+    const hasLangParam = new URLSearchParams(window.location.search).has('lang');
+    const targetHref =
+      hasLocalizedPath || hasLangParam
+        ? `https://y26s4824k264.github.io/euro-invoice-check/${locale}/`
+        : 'https://y26s4824k264.github.io/euro-invoice-check/';
+    canonEl.setAttribute('href', targetHref);
+  }
 
   document.querySelectorAll<HTMLButtonElement>('.lang-btn').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.lang === locale));
@@ -252,10 +267,15 @@ document.querySelectorAll<HTMLButtonElement>('.lang-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     const lang = btn.dataset.lang as SupportedLocale;
     if (lang) {
-      applyLocale(lang);
       const url = new URL(window.location.href);
-      url.searchParams.set('lang', lang);
+      if (url.pathname.startsWith('/euro-invoice-check')) {
+        url.pathname = `/euro-invoice-check/${lang}/`;
+        url.searchParams.delete('lang');
+      } else {
+        url.searchParams.set('lang', lang);
+      }
       window.history.replaceState({}, '', url.toString());
+      applyLocale(lang);
     }
   });
 });

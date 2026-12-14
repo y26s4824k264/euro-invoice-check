@@ -16,11 +16,20 @@
     <meta property="og:url" content="https://y26s4824k264.github.io/euro-invoice-check/" />
     <meta name="twitter:card" content="summary" />
     <link rel="canonical" href="https://y26s4824k264.github.io/euro-invoice-check/" />
-    <link rel="alternate" hreflang="de" href="https://y26s4824k264.github.io/euro-invoice-check/?lang=de" />
-    <link rel="alternate" hreflang="fr" href="https://y26s4824k264.github.io/euro-invoice-check/?lang=fr" />
-    <link rel="alternate" hreflang="pl" href="https://y26s4824k264.github.io/euro-invoice-check/?lang=pl" />
-    <link rel="alternate" hreflang="en" href="https://y26s4824k264.github.io/euro-invoice-check/?lang=en" />
+    <link rel="alternate" hreflang="de" href="https://y26s4824k264.github.io/euro-invoice-check/de/" />
+    <link rel="alternate" hreflang="fr" href="https://y26s4824k264.github.io/euro-invoice-check/fr/" />
+    <link rel="alternate" hreflang="pl" href="https://y26s4824k264.github.io/euro-invoice-check/pl/" />
+    <link rel="alternate" hreflang="en" href="https://y26s4824k264.github.io/euro-invoice-check/en/" />
     <link rel="alternate" hreflang="x-default" href="https://y26s4824k264.github.io/euro-invoice-check/" />
+    <script>
+      (function () {
+        var q = new URLSearchParams(window.location.search).get('lang');
+        if (q === 'de' || q === 'fr' || q === 'pl' || q === 'en') {
+          var link = document.querySelector('link[rel="canonical"]');
+          if (link) link.setAttribute('href', 'https://y26s4824k264.github.io/euro-invoice-check/' + q + '/');
+        }
+      })();
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
